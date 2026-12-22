@@ -481,7 +481,11 @@
         clickedBtn.classList.add("wrong");
         clickedBtn.disabled = true;
       }
-      showFeedback("❌ Interference or wrong decode! -25 pts", "error");
+      const isCorrupted = clickedBtn && clickedBtn.classList.contains("corrupted-decoy");
+      const errMsg = isCorrupted
+        ? "⚡ Corrupted interference decoy! Avoid glitching signals (-25 pts)"
+        : "❌ Incorrect decode! Try again (-25 pts)";
+      showFeedback(errMsg, "error");
       SoundEngine.playError();
       updateHUD();
     }
