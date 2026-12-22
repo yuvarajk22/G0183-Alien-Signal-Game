@@ -100,6 +100,7 @@
     {
       id: 4,
       title: "Sector 4: Communication Interference",
+      description: "Decode A=1..Z=26 signals while avoiding corrupted decoys.",
       timeLimit: 60,
       puzzlesPerLevel: 3,
       interferenceLevel: 75,
