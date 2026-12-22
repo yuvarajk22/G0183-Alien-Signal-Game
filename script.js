@@ -80,6 +80,7 @@
     {
       id: 2,
       title: "Sector 2: Simple Signal Decoding",
+      description: "Decode Caesar-shifted extraterrestrial words.",
       timeLimit: 50,
       puzzlesPerLevel: 3,
       interferenceLevel: 30,
