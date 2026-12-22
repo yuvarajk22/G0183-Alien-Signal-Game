@@ -634,9 +634,15 @@
     }
   });
 
-  // Keyboard shortcuts 1-4 for multiple-choice options
+  // Keyboard shortcuts 1-4 for multiple-choice options and Escape for Pause/Resume
   document.addEventListener("keydown", (e) => {
-    if (!els.gameScreen.classList.contains("active") || state.isPaused || state.isLocked) return;
+    if (!els.gameScreen.classList.contains("active")) return;
+    if (e.key === "Escape") {
+      state.isPaused = !state.isPaused;
+      els.pauseOverlay.classList.toggle("hidden", !state.isPaused);
+      return;
+    }
+    if (state.isPaused || state.isLocked) return;
     if (["1", "2", "3", "4"].includes(e.key) && !els.optionsContainer.classList.contains("hidden")) {
       const idx = Number(e.key) - 1;
       const btn = els.optionsContainer.children[idx];
