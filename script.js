@@ -572,6 +572,10 @@
     }
 
     els.finalScoreDisplay.textContent = state.score;
+    const prevBest = Number(localStorage.getItem("alien_best_score")) || 0;
+    if (state.score > prevBest) {
+      localStorage.setItem("alien_best_score", String(state.score));
+    }
     els.completedLevelsDisplay.textContent = `${state.completedLevels} / ${LEVELS.length}`;
     els.accuracyDisplay.textContent = `${accuracy}%`;
   }
