@@ -198,9 +198,13 @@
       .split("")
       .map((ch) => {
         const code = ch.charCodeAt(0) - 65;
-        return String.fromCharCode(((code + shift) % 26) + 65);
+        return String.fromCharCode(((code + shift + 26) % 26) + 65);
       })
       .join("");
+  }
+
+  function decodeCaesar(encoded, shift) {
+    return caesarShift(encoded, -shift);
   }
 
   function switchScreen(screenName) {
