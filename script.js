@@ -110,6 +110,7 @@
     {
       id: 5,
       title: "Sector 5: Advanced Alien Cryptography",
+      description: "Reverse and unshift multi-layer encrypted transmissions.",
       timeLimit: 65,
       puzzlesPerLevel: 3,
       interferenceLevel: 90,
