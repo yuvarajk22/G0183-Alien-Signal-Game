@@ -613,5 +613,32 @@
   });
 
   // Initialize Start Screen
+  const navHomeBtn = document.getElementById("navHomeBtn");
+  const navInstructionsBtn = document.getElementById("navInstructionsBtn");
+  const navAboutBtn = document.getElementById("navAboutBtn");
+  const aboutOverlay = document.getElementById("aboutOverlay");
+  const closeAboutBtn = document.getElementById("closeAboutBtn");
+
+  if (navHomeBtn) {
+    navHomeBtn.addEventListener("click", () => {
+      stopTimer();
+      stopInterferenceLoop();
+      renderLevelSelect();
+      switchScreen("startScreen");
+    });
+  }
+  if (navInstructionsBtn) {
+    navInstructionsBtn.addEventListener("click", () => {
+      switchScreen("startScreen");
+      document.querySelector(".instructions-card")?.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  if (navAboutBtn && aboutOverlay) {
+    navAboutBtn.addEventListener("click", () => aboutOverlay.classList.remove("hidden"));
+  }
+  if (closeAboutBtn && aboutOverlay) {
+    closeAboutBtn.addEventListener("click", () => aboutOverlay.classList.add("hidden"));
+  }
+
   renderLevelSelect();
 })();
