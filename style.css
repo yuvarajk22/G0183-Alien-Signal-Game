@@ -502,6 +502,7 @@ body {
 
 .signal-box.glitching .signal-content {
   animation: glitchJitter 0.25s infinite;
+  text-shadow: -2px 0 rgba(248, 113, 113, 0.8), 2px 0 rgba(34, 211, 238, 0.8);
 }
 
 @keyframes staticFlash {
