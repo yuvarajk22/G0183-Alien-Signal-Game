@@ -382,6 +382,7 @@
         if (state.currentPuzzle.corruptedOptions.includes(opt)) {
           btn.classList.add("corrupted-decoy");
           btn.textContent = `⚡ ${opt} ⚡`;
+          btn.title = "Corrupted signal decoy — avoid!";
         } else {
           btn.textContent = opt;
         }
