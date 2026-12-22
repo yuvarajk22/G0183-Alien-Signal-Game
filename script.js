@@ -587,9 +587,12 @@
 
     els.finalScoreDisplay.textContent = state.score;
     const prevBest = Number(localStorage.getItem("alien_best_score")) || 0;
+    const bestScore = Math.max(state.score, prevBest);
     if (state.score > prevBest) {
       localStorage.setItem("alien_best_score", String(state.score));
     }
+    const bestScoreEl = document.getElementById("bestScoreDisplay");
+    if (bestScoreEl) bestScoreEl.textContent = bestScore;
     els.completedLevelsDisplay.textContent = `${state.completedLevels} / ${LEVELS.length}`;
     els.accuracyDisplay.textContent = `${accuracy}%`;
   }
