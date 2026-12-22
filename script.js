@@ -53,8 +53,18 @@
   const ALIEN_SYMBOLS = ["◈", "✦", "⌬", "⍟", "⟁", "⏣", "☍", "⚶", "⟐", "❂"];
   const SPACE_WORDS = [
     "ORBIT", "STAR", "NOVA", "PULSAR", "QUASAR", "COMET",
-    "NEBULA", "GALAXY", "SIGNAL", "BEACON", "COSMOS", "ZENITH"
+    "NEBULA", "GALAXY", "SIGNAL", "BEACON", "COSMOS", "ZENITH",
+    "ECLIPSE", "METEOR", "PHOTON", "SOLAR"
   ];
+
+  const SignalGenerator = {
+    randomSymbolSequence(length = 4) {
+      return Array.from({ length }, () => ALIEN_SYMBOLS[randInt(0, ALIEN_SYMBOLS.length - 1)]).join(" ");
+    },
+    randomWord() {
+      return SPACE_WORDS[randInt(0, SPACE_WORDS.length - 1)];
+    }
+  };
 
   const LEVELS = [
     {
