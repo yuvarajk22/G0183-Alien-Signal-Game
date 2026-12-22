@@ -406,6 +406,7 @@
         els.signalDisplayBox.classList.add("glitching");
         els.signalStatusBadge.textContent = "INTERFERENCE";
         els.signalStatusBadge.classList.add("interfered");
+        SoundEngine.playTone(110, 0.06, "sawtooth", 0.04);
         setTimeout(() => {
           els.signalDisplayBox.classList.remove("glitching");
           els.signalStatusBadge.textContent = "RECEIVING";
