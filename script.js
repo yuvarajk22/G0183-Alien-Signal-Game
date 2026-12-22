@@ -433,6 +433,9 @@
     state.timerId = setInterval(() => {
       if (state.isPaused) return;
       state.timeLeft -= 1;
+      if (state.timeLeft > 0 && state.timeLeft <= 5) {
+        SoundEngine.playTone(440, 0.05, "sine", 0.06);
+      }
       updateHUD();
       if (state.timeLeft <= 0) {
         stopTimer();
