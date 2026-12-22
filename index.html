@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decode Alien Signals While Avoiding Communication Interference</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Space Background -->
+  <div class="space-bg" aria-hidden="true">
+    <div class="stars-layer stars-sm"></div>
+    <div class="stars-layer stars-md"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header / Logo -->
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" stroke="url(#grad1)" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="24" cy="24" r="12" stroke="#38bdf8" stroke-width="2" />
+          <circle cx="24" cy="24" r="4" fill="#22d3ee" />
+          <path d="M24 4V10M24 38V44M4 24H10M38 24H44" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="grad1" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <h1>Decode Alien Signals</h1>
+          <p class="subtitle">While Avoiding Communication Interference</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="btn btn-icon" type="button" aria-label="Toggle sound" title="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <main id="startScreen" class="screen active">
+      <section class="hero-card glass-panel">
+        <div class="badge">DEEP SPACE COMM-LINK v2.4</div>
+        <h2>Incoming Extraterrestrial Transmissions</h2>
+        <p class="hero-desc">
+          As theLead Space Communication Specialist, your mission is to intercept, analyze, and decode
+          mysterious alien signals across 5 sectors—while filtering out solar &amp; electromagnetic interference.
+        </p>
+
+        <div class="start-controls">
+          <button id="startGameBtn" class="btn btn-primary btn-lg" type="button">
+            <span>🚀 Start Mission</span>
+          </button>
+        </div>
+
+        <div class="level-select-bar">
+          <span class="label">Unlocked Sectors:</span>
+          <div id="levelSelectButtons" class="level-pills">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <section class="instructions-card glass-panel">
+        <h3>📡 Mission Briefing &amp; Instructions</h3>
+        <div class="instructions-grid">
+          <div class="inst-item">
+            <span class="inst-icon">🛸</span>
+            <div>
+              <strong>1. Analyze Signals</strong>
+              <p>Observe alien symbols, numeric sequences, and cipher patterns in the transmission panel.</p>
+            </div>
+          </div>
+          <div class="inst-item">
+            <span class="inst-icon">⚡</span>
+            <div>
+              <strong>2. Avoid Interference</strong>
+              <p>Watch for static bursts and corrupted decoys. Corrupted signals glitch—ignore them!</p>
+            </div>
+          </div>
+          <div class="inst-item">
+            <span class="inst-icon">⏱️</span>
+            <div>
+              <strong>3. Beat the Clock</strong>
+              <p>Decode each message before the sector timer hits zero. Wrong answers cost points.</p>
+            </div>
+          </div>
+          <div class="inst-item">
+            <span class="inst-icon">🏆</span>
+            <div>
+              <strong>4. Unlock All 5 Levels</strong>
+              <p>Progress from basic recognition to advanced multi-layer alien cryptography.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- GAME SCREEN -->
+    <main id="gameScreen" class="screen">
+      <!-- HUD -->
+      <section class="hud glass-panel">
+        <div class="hud-stat">
+          <span class="hud-label">LEVEL</span>
+          <span id="levelDisplay" class="hud-value">1 / 5</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">PROGRESS</span>
+          <span id="progressDisplay" class="hud-value">1 / 3</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">SCORE</span>
+          <span id="scoreDisplay" class="hud-value score-glow">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">TIMER</span>
+          <span id="timerDisplay" class="hud-value timer-ok">45s</span>
+        </div>
+        <div class="hud-stat interference-stat">
+          <span class="hud-label">INTERFERENCE</span>
+          <div class="interference-meter">
+            <div id="interferenceBar" class="interference-fill"></div>
+          </div>
+          <span id="interferenceLabel" class="interference-text">LOW</span>
+        </div>
+        <div class="hud-controls">
+          <button id="pauseBtn" class="btn btn-secondary" type="button">⏸ Pause</button>
+          <button id="restartBtn" class="btn btn-danger" type="button">🔄 Restart</button>
+        </div>
+      </section>
+
+      <!-- Signal Transmission Panel -->
+      <section class="transmission-panel glass-panel">
+        <div class="panel-header">
+          <div>
+            <span id="levelTitleDisplay" class="sector-tag">Sector 1: Basic Signal Recognition</span>
+            <h3 id="puzzlePrompt" class="puzzle-prompt">Identify the matching alien symbol sequence:</h3>
+          </div>
+          <div id="signalStatusBadge" class="signal-badge">RECEIVING</div>
+        </div>
+
+        <div id="signalDisplayBox" class="signal-box">
+          <div class="scanline" aria-hidden="true"></div>
+          <div id="interferenceOverlay" class="interference-overlay" aria-hidden="true"></div>
+          <div id="signalContent" class="signal-content">
+            <!-- Dynamic alien signal rendered here -->
+          </div>
+        </div>
+
+        <p id="signalHint" class="signal-hint"></p>
+      </section>
+
+      <!-- Decoding Panel -->
+      <section class="decoding-panel glass-panel">
+        <div class="panel-header">
+          <h3>🔓 Decoding Console</h3>
+          <span class="console-tip">Select or enter the clean decoded message</span>
+        </div>
+
+        <div id="optionsContainer" class="options-grid">
+          <!-- Multiple-choice buttons populated by JS -->
+        </div>
+
+        <div id="inputContainer" class="input-decode-row hidden">
+          <input
+            id="decodeInput"
+            type="text"
+            class="decode-input"
+            placeholder="Enter decoded message..."
+            autocomplete="off"
+          />
+          <button id="submitDecodeBtn" class="btn btn-primary" type="button">Transmit</button>
+        </div>
+
+        <div id="feedbackBanner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pauseOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card glass-panel">
+        <h2>⏸ Transmission Paused</h2>
+        <p>Comms link is on standby. Ready to resume decoding?</p>
+        <div class="modal-actions">
+          <button id="resumeBtn" class="btn btn-primary" type="button">▶ Resume</button>
+          <button id="quitToMenuBtn" class="btn btn-secondary" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE OVERLAY -->
+    <div id="levelCompleteOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card glass-panel celebrate">
+        <div class="modal-icon">✨</div>
+        <h2 id="levelCompleteTitle">Sector Cleared!</h2>
+        <p id="levelCompleteDesc">Next alien frequency unlocked.</p>
+        <div class="modal-stats">
+          <div><span>Current Score</span><strong id="levelCompleteScore">0</strong></div>
+          <div><span>Time Bonus</span><strong id="levelTimeBonus">+0</strong></div>
+        </div>
+        <button id="nextLevelBtn" class="btn btn-primary btn-lg" type="button">Next Sector ➔</button>
+      </div>
+    </div>
+
+    <!-- VICTORY / GAME OVER SCREEN -->
+    <main id="endScreen" class="screen">
+      <section class="end-card glass-panel">
+        <div id="endIcon" class="end-icon">🏆</div>
+        <h2 id="endTitle">Mission Accomplished!</h2>
+        <p id="endSubtitle">You decoded all alien transmissions and avoided interference.</p>
+
+        <div class="end-stats-grid">
+          <div class="end-stat">
+            <span>Final Score</span>
+            <strong id="finalScoreDisplay">0</strong>
+          </div>
+          <div class="end-stat">
+            <span>Levels Completed</span>
+            <strong id="completedLevelsDisplay">0 / 5</strong>
+          </div>
+          <div class="end-stat">
+            <span>Accuracy</span>
+            <strong id="accuracyDisplay">100%</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="playAgainBtn" class="btn btn-primary btn-lg" type="button">🔁 Play Again</button>
+          <button id="backHomeBtn" class="btn btn-secondary" type="button">🏠 Main Menu</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
