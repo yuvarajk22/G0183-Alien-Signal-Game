@@ -333,7 +333,7 @@
       btn.className = "level-pill" + (idx === state.currentLevelIdx ? " selected" : "");
       btn.textContent = `L${lvl.id}`;
       btn.disabled = lvl.id > state.unlockedLevel;
-      btn.title = lvl.id > state.unlockedLevel ? "Locked" : lvl.title;
+      btn.title = lvl.id > state.unlockedLevel ? "Locked — complete previous sector" : `${lvl.title}: ${lvl.description}`;
       btn.addEventListener("click", () => {
         state.currentLevelIdx = idx;
         renderLevelSelect();
