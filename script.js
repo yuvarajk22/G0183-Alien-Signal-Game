@@ -90,6 +90,7 @@
     {
       id: 3,
       title: "Sector 3: Multiple Signal Patterns",
+      description: "Complete numeric alien frequency sequences.",
       timeLimit: 55,
       puzzlesPerLevel: 3,
       interferenceLevel: 50,
