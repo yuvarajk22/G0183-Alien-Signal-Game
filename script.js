@@ -616,6 +616,16 @@
     }
   });
 
+  // Keyboard shortcuts 1-4 for multiple-choice options
+  document.addEventListener("keydown", (e) => {
+    if (!els.gameScreen.classList.contains("active") || state.isPaused || state.isLocked) return;
+    if (["1", "2", "3", "4"].includes(e.key) && !els.optionsContainer.classList.contains("hidden")) {
+      const idx = Number(e.key) - 1;
+      const btn = els.optionsContainer.children[idx];
+      if (btn && !btn.disabled) btn.click();
+    }
+  });
+
   els.playAgainBtn.addEventListener("click", () => {
     state.currentLevelIdx = 0;
     startNewGame();
