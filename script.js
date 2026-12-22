@@ -225,10 +225,10 @@
   function buildPuzzle(levelId) {
     if (levelId === 1) {
       // Level 1: Basic alien symbol recognition
-      const seq = Array.from({ length: 4 }, () => ALIEN_SYMBOLS[randInt(0, ALIEN_SYMBOLS.length - 1)]).join(" ");
+      const seq = SignalGenerator.randomSymbolSequence(4);
       const distractors = new Set();
       while (distractors.size < 3) {
-        const d = Array.from({ length: 4 }, () => ALIEN_SYMBOLS[randInt(0, ALIEN_SYMBOLS.length - 1)]).join(" ");
+        const d = SignalGenerator.randomSymbolSequence(4);
         if (d !== seq) distractors.add(d);
       }
       return {
