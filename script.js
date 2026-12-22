@@ -70,6 +70,7 @@
     {
       id: 1,
       title: "Sector 1: Basic Signal Recognition",
+      description: "Match incoming 4-symbol alien transmissions.",
       timeLimit: 45,
       puzzlesPerLevel: 3,
       interferenceLevel: 15,
