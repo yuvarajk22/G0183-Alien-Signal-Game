@@ -46,6 +46,11 @@
       [523, 659, 784, 1046].forEach((f, idx) => {
         setTimeout(() => this.playTone(f, 0.18, "triangle", 0.14), idx * 110);
       });
+    },
+    playGameOver() {
+      [392, 330, 261, 196].forEach((f, idx) => {
+        setTimeout(() => this.playTone(f, 0.2, "sawtooth", 0.1), idx * 130);
+      });
     }
   };
 
@@ -574,6 +579,7 @@
       els.endTitle.textContent = "Mission Accomplished!";
       els.endSubtitle.textContent = "You decoded all alien transmissions and conquered every interference sector.";
     } else {
+      SoundEngine.playGameOver();
       els.endIcon.textContent = "📡";
       els.endTitle.textContent = "Transmission Lost — Game Over";
       els.endSubtitle.textContent = "The sector timer expired before the alien signal could be decoded.";
